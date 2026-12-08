@@ -1,0 +1,952 @@
+/* =====================================================
+   1. VARIABLES GLOBALES
+===================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Colores principales */
+  --bg: #0b1220;
+  --panel: #121d30;
+  --panel-soft: #17243a;
+  --border: rgba(185, 205, 235, 0.12);
+
+  /* Texto */
+  --text: #f3f6fc;
+  --muted: #9baac1;
+
+  /* Colores de acento */
+  --accent: #7c9cff;
+  --accent-strong: #5d7ff0;
+  --cyan: #71d7dc;
+
+  /* Efectos */
+  --shadow: 0 20px 55px rgba(0, 0, 0, 0.2);
+}
+
+/* =====================================================
+   2. CONFIGURACIÓN GENERAL
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(65, 93, 164, 0.2), transparent 36%),
+    var(--bg);
+
+  font-family: "DM Sans", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+/* =====================================================
+   3. ESTRUCTURA PRINCIPAL
+===================================================== */
+
+.app-shell {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.85fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.main-column,
+.sidebar {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.panel {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 38, 61, 0.96),
+    rgba(17, 28, 46, 0.96)
+  );
+
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  box-shadow: var(--shadow);
+}
+
+/* =====================================================
+   4. BARRA SUPERIOR Y MARCA
+===================================================== */
+
+.topbar {
+  height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  color: var(--text);
+  text-decoration: none;
+
+  font:
+    800 20px Manrope,
+    sans-serif;
+  letter-spacing: -0.7px;
+}
+
+.brand-mark {
+  width: 35px;
+  height: 35px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 11px;
+
+  color: #101827;
+  background: linear-gradient(135deg, #9ce8e1, #7c9cff);
+
+  font-size: 13px;
+}
+
+.header-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+
+  background: #6bd6ad;
+  border-radius: 50%;
+
+  box-shadow: 0 0 12px #6bd6ad;
+}
+
+/* =====================================================
+   5. PRESENTACIÓN PRINCIPAL
+===================================================== */
+
+.intro {
+  padding: 54px 0 30px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+
+  color: #91a9ef;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+h1 {
+  margin-bottom: 10px;
+
+  font:
+    800 clamp(34px, 5vw, 53px) / 1.12 Manrope,
+    sans-serif;
+  letter-spacing: -2.2px;
+}
+
+h1 span {
+  color: #91a9ef;
+}
+
+.intro-copy {
+  margin: 0 0 11px;
+
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.author {
+  margin: 0;
+
+  color: #7f90aa;
+  font-size: 11px;
+}
+
+.author strong {
+  color: #c6d2e7;
+  font-weight: 600;
+}
+
+/* =====================================================
+   6. BUSCADOR DE CIUDADES
+===================================================== */
+
+.search-panel {
+  padding: 13px;
+  margin-bottom: 25px;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-icon {
+  padding-left: 8px;
+
+  color: #90a6d8;
+  font-size: 27px;
+
+  transform: rotate(-20deg);
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 13px 2px;
+
+  border: 0;
+  outline: 0;
+
+  color: var(--text);
+  background: transparent;
+
+  font-size: 14px;
+}
+
+.search-form input::placeholder {
+  color: #71819b;
+}
+
+/* =====================================================
+   7. BOTONES
+===================================================== */
+
+.primary-button {
+  padding: 13px 20px;
+
+  border: 0;
+  border-radius: 12px;
+
+  color: #101827;
+  background: linear-gradient(120deg, #a0e7e0, #8da8ff);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+  transform: none;
+}
+
+/* =====================================================
+   8. MENSAJES Y RESULTADOS DE BÚSQUEDA
+===================================================== */
+
+.message {
+  min-height: 0;
+  padding: 0 10px;
+
+  color: #f2c27b;
+  font-size: 12px;
+}
+
+.message:not(:empty) {
+  padding-top: 8px;
+}
+
+.message.error {
+  color: #ff9d9d;
+}
+
+.city-results {
+  margin-top: 12px;
+  padding: 14px 8px 4px;
+
+  border-top: 1px solid var(--border);
+}
+
+.results-heading {
+  margin: 0 0 9px;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.results-list {
+  display: grid;
+  gap: 7px;
+}
+
+.result-button {
+  padding: 11px 13px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  text-align: left;
+
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.result-button:hover {
+  background: rgba(124, 156, 255, 0.12);
+  border-color: rgba(124, 156, 255, 0.45);
+}
+
+.result-button strong {
+  display: block;
+  font-size: 13px;
+}
+
+.result-button span {
+  display: block;
+  margin-top: 3px;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* =====================================================
+   9. TARJETA DEL CLIMA
+===================================================== */
+
+.weather-card {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 290px;
+  padding: 27px;
+}
+
+.weather-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.city-title {
+  margin: 0 0 6px;
+
+  font:
+    800 27px Manrope,
+    sans-serif;
+  letter-spacing: -0.8px;
+}
+
+.city-location {
+  margin: 0;
+
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.weather-symbol {
+  color: #f3ca78;
+
+  font-size: 42px;
+  line-height: 1;
+}
+
+.temperature {
+  margin: 27px 0 3px;
+
+  font:
+    800 clamp(55px, 8vw, 76px) / 1 Manrope,
+    sans-serif;
+  letter-spacing: -4px;
+}
+
+.condition {
+  margin: 0 0 25px;
+
+  color: #cbd6e9;
+  font-size: 14px;
+}
+
+.weather-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.metric {
+  padding: 13px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.metric-label {
+  display: block;
+  margin-bottom: 7px;
+
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.metric-value {
+  font:
+    700 15px Manrope,
+    sans-serif;
+}
+
+.measurement-time {
+  margin: 17px 0 0;
+
+  color: #8192ad;
+  font-size: 11px;
+}
+
+/* =====================================================
+   10. ESTADO VACÍO
+===================================================== */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.empty-icon {
+  width: 60px;
+  height: 60px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 20px;
+
+  color: #f6ce7e;
+  background: rgba(145, 169, 239, 0.12);
+
+  font-size: 32px;
+}
+
+.empty-state h2 {
+  margin-bottom: 8px;
+
+  font:
+    700 18px Manrope,
+    sans-serif;
+}
+
+.empty-state p {
+  margin: 0;
+
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* =====================================================
+   11. COMPONENTES DE SECCIÓN
+===================================================== */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-heading h2,
+.settings-card h2 {
+  margin: 0;
+
+  font:
+    700 18px Manrope,
+    sans-serif;
+}
+
+.compact {
+  align-items: center;
+}
+
+/* =====================================================
+   12. ÍNDICE UV - REQUISITO ADICIONAL #7
+===================================================== */
+
+.uv-card {
+  padding: 23px;
+}
+
+.sun-symbol {
+  color: #f4ca79;
+  font-size: 27px;
+}
+
+.uv-content {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  gap: 22px;
+
+  padding: 22px 0 18px;
+}
+
+.uv-score-wrap {
+  width: 96px;
+  height: 96px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 7px solid rgba(124, 156, 255, 0.2);
+  border-radius: 50%;
+
+  background: rgba(124, 156, 255, 0.08);
+}
+
+.uv-score {
+  font:
+    800 29px Manrope,
+    sans-serif;
+}
+
+.uv-level {
+  margin-top: 1px;
+
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.uv-track {
+  position: relative;
+  overflow: hidden;
+
+  height: 7px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #65c99c 0 18%,
+    #e9cf65 18% 42%,
+    #f0a35c 42% 60%,
+    #e97886 60% 82%,
+    #a77be9 82%
+  );
+}
+
+.uv-track-fill {
+  width: 0;
+  height: 100%;
+
+  border-right: 3px solid white;
+
+  background: rgba(255, 255, 255, 0.85);
+
+  transition: width 0.35s;
+}
+
+.uv-recommendation {
+  margin: 13px 0 5px;
+
+  color: #d6e0f0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.uv-date {
+  margin: 0;
+
+  color: #8293ad;
+  font-size: 10px;
+}
+
+/* Escala de niveles UV */
+
+.uv-scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+
+  padding-top: 14px;
+
+  border-top: 1px solid var(--border);
+
+  color: #9aa9bf;
+  font-size: 9px;
+}
+
+.uv-scale span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.uv-scale i {
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+}
+
+.scale-low {
+  background: #65c99c;
+}
+
+.scale-moderate {
+  background: #e9cf65;
+}
+
+.scale-high {
+  background: #f0a35c;
+}
+
+.scale-very-high {
+  background: #e97886;
+}
+
+.scale-extreme {
+  background: #a77be9;
+}
+
+/* =====================================================
+   13. HISTORIAL DE BÚSQUEDAS
+===================================================== */
+
+.history-card {
+  padding: 21px;
+}
+
+.history-count {
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  color: #9eb1d4;
+  background: rgba(124, 156, 255, 0.12);
+
+  font-size: 10px;
+}
+
+.side-description {
+  margin: 8px 0 16px;
+
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.history-list {
+  display: grid;
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 9px 8px 9px 11px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.history-city {
+  flex: 1;
+  min-width: 0;
+
+  padding: 0;
+
+  border: 0;
+
+  color: #dbe5f5;
+  background: transparent;
+
+  text-align: left;
+  font-size: 11px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-city:hover {
+  color: #a9bcff;
+}
+
+.delete-history {
+  padding: 4px;
+
+  border: 0;
+
+  color: #7889a4;
+  background: transparent;
+
+  font-size: 15px;
+  line-height: 1;
+}
+
+.delete-history:hover {
+  color: #ff9d9d;
+}
+
+.history-empty {
+  padding: 9px 2px;
+
+  color: #71819b;
+  font-size: 11px;
+}
+
+/* =====================================================
+   14. CONFIGURACIÓN DE TEMPERATURA
+===================================================== */
+
+.settings-card {
+  padding: 21px;
+}
+
+.unit-switch {
+  display: flex;
+  gap: 4px;
+
+  padding: 4px;
+
+  border: 1px solid var(--border);
+  border-radius: 11px;
+
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.unit-button {
+  flex: 1;
+
+  padding: 8px;
+
+  border: 0;
+  border-radius: 8px;
+
+  color: var(--muted);
+  background: transparent;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.unit-button.active {
+  color: #101827;
+  background: linear-gradient(120deg, #a0e7e0, #8da8ff);
+}
+
+/* =====================================================
+   15. PIE DE PÁGINA
+===================================================== */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 32px 2px 25px;
+
+  color: #61718b;
+  font-size: 10px;
+}
+
+/* =====================================================
+   16. RESPONSIVE - TABLETS
+===================================================== */
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 30px, 600px);
+  }
+
+  .topbar {
+    height: 70px;
+  }
+
+  .header-note {
+    gap: 0;
+    font-size: 0;
+  }
+
+  .header-note .status-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .intro {
+    padding: 39px 0 25px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .weather-card {
+    min-height: 270px;
+  }
+}
+
+/* =====================================================
+   17. RESPONSIVE - MÓVILES
+===================================================== */
+
+@media (max-width: 500px) {
+  .app-shell {
+    width: calc(100% - 24px);
+  }
+
+  h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .intro-copy {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* Buscador */
+
+  .search-panel {
+    padding: 8px;
+  }
+
+  .search-form {
+    gap: 7px;
+  }
+
+  .search-form input {
+    font-size: 12px;
+  }
+
+  .search-icon {
+    padding-left: 4px;
+  }
+
+  .primary-button {
+    padding: 12px 13px;
+    font-size: 11px;
+  }
+
+  /* Tarjetas meteorológicas */
+
+  .weather-card,
+  .uv-card {
+    padding: 19px;
+  }
+
+  .weather-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .weather-metrics .metric:last-child {
+    grid-column: span 2;
+  }
+
+  /* Índice UV */
+
+  .uv-content {
+    grid-template-columns: 78px 1fr;
+    gap: 14px;
+  }
+
+  .uv-score-wrap {
+    width: 76px;
+    height: 76px;
+
+    border-width: 5px;
+  }
+
+  .uv-score {
+    font-size: 24px;
+  }
+
+  /* Paneles laterales */
+
+  .sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  /* Pie de página */
+
+  footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
