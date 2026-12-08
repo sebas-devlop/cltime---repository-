@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <meta
+      name="description"
+      content="CLtime: consulta el clima actual y el índice UV de cualquier ciudad."
+    />
+    <title>CLtime — Dashboard de clima</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./scripts/main.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="CLtime inicio">
+          <span class="brand-mark">CL</span>
+          <span>CLtime</span>
+        </a>
+        <div class="header-note">
+          <span class="status-dot"></span> Datos meteorológicos en tiempo real
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">DASHBOARD METEOROLÓGICO</p>
+          <h1>El clima, <span>en un vistazo.</span></h1>
+          <p class="intro-copy">
+            Consulta las condiciones actuales y el índice UV de cualquier
+            ciudad.
+          </p>
+        </section>
+
+        <section class="search-panel panel" aria-label="Buscar ciudad">
+          <form id="search-form" class="search-form">
+            <label class="sr-only" for="city-input">Nombre de la ciudad</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="city-input"
+              name="city"
+              type="search"
+              placeholder="Busca una ciudad (ej. Armenia, Tokio, Madrid)"
+              autocomplete="off"
+              minlength="2"
+            />
+            <button id="search-button" class="primary-button" type="submit">
+              Buscar <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <div
+            id="search-message"
+            class="message"
+            role="status"
+            aria-live="polite"
+          ></div>
+          <div id="city-results" class="city-results" hidden>
+            <p class="results-heading">Selecciona la ubicación correcta</p>
+            <div id="city-results-list" class="results-list"></div>
+          </div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="main-column">
+            <section id="weather-card" class="weather-card panel empty-state">
+              <div class="empty-icon" aria-hidden="true">☀</div>
+              <h2>Tu próxima consulta empieza aquí</h2>
+              <p>Busca una ciudad para ver su información meteorológica.</p>
+            </section>
+            <section id="uv-card" class="uv-card panel" hidden>
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">REQUISITO ADICIONAL · APRENDIZ #7</p>
+                  <h2>Índice UV máximo de hoy</h2>
+                </div>
+                <span class="sun-symbol" aria-hidden="true">☼</span>
+              </div>
+              <div class="uv-content">
+                <div class="uv-score-wrap">
+                  <span id="uv-score" class="uv-score">—</span>
+                  <span id="uv-level" class="uv-level">Sin datos</span>
+                </div>
+                <div class="uv-details">
+                  <div class="uv-track">
+                    <div id="uv-track-fill" class="uv-track-fill"></div>
+                  </div>
+                  <p id="uv-recommendation" class="uv-recommendation">
+                    El índice UV aparecerá al consultar una ciudad.
+                  </p>
+                  <p id="uv-date" class="uv-date"></p>
+                </div>
+              </div>
+              <div class="uv-scale" aria-label="Escala del índice UV">
+                <span><i class="scale-low"></i> Bajo 0–2</span>
+                <span><i class="scale-moderate"></i> Moderado 3–5</span>
+                <span><i class="scale-high"></i> Alto 6–7</span>
+                <span><i class="scale-very-high"></i> Muy alto 8–10</span>
+                <span><i class="scale-extreme"></i> Extremo 11+</span>
+              </div>
+            </section>
+          </section>
+
+          <aside class="sidebar">
+            <section class="history-card panel">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">TUS CONSULTAS</p>
+                  <h2>Historial</h2>
+                </div>
+                <span class="history-count" id="history-count">0/5</span>
+              </div>
+              <p class="side-description">Tus últimas ciudades consultadas.</p>
+              <ul id="history-list" class="history-list">
+                <li class="history-empty">Todavía no hay búsquedas.</li>
+              </ul>
+            </section>
+            <section class="settings-card panel">
+              <p class="eyebrow">PERSONALIZACIÓN</p>
+              <h2>Temperatura</h2>
+              <p class="side-description">
+                Selecciona la unidad que prefieras.
+              </p>
+              <div
+                class="unit-switch"
+                role="group"
+                aria-label="Unidad de temperatura"
+              >
+                <button
+                  type="button"
+                  class="unit-button active"
+                  data-unit="celsius"
+                  aria-pressed="true"
+                >
+                  °C
+                </button>
+                <button
+                  type="button"
+                  class="unit-button"
+                  data-unit="fahrenheit"
+                  aria-pressed="false"
+                >
+                  °F
+                </button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <footer>
+        <span>CLtime</span><span>Información meteorológica de Open-Meteo</span>
+      </footer>
+    </div>
+  </body>
+</html>
